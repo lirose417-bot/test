@@ -45,7 +45,7 @@ import ExpandableText from './src/ExpandableText.vue';
 - `查看更多` 字号：`12px`
 - 查看更多图标：`12px × 12px`
 - 省略号与 `查看更多` 间距：`8px`
-- 省略号与正文同色，并在尾部组合中底部对齐
+- 省略号与正文同色，并基于正文 baseline 底部对齐；`查看更多` 与图标在 18px 行高中居中对齐
 - 查看更多颜色可通过 CSS 变量 `--expandable-text-action-color` 覆盖
 
 ## 实现说明

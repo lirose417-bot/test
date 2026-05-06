@@ -48,8 +48,11 @@ test('Vue component is static and keeps required style rules', () => {
   assert.match(component, /width:\s*12px/);
   assert.match(component, /height:\s*12px/);
   assert.match(component, /margin-right:\s*8px/);
-  assert.match(component, /align-items:\s*flex-end/);
+  assert.match(component, /\.expandable-text__more \{[\s\S]*?display:\s*inline/);
   assert.match(component, /\.expandable-text__ellipsis \{[\s\S]*?color:\s*inherit/);
+  assert.match(component, /\.expandable-text__ellipsis \{[\s\S]*?vertical-align:\s*baseline/);
+  assert.match(component, /\.expandable-text__action \{[\s\S]*?display:\s*inline-flex/);
+  assert.match(component, /\.expandable-text__action \{[\s\S]*?align-items:\s*center/);
   assert.match(component, /\.expandable-text__more-label \{[\s\S]*?color:\s*var\(--expandable-text-action-color, #1677ff\)/);
   assert.doesNotMatch(component, /@click|addEventListener\('click'|lessText|收起/);
 });

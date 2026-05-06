@@ -4,8 +4,10 @@
     <template v-else>{{ normalizedText }}</template>
     <span v-if="isOverflow" class="expandable-text__more" aria-hidden="true">
       <span class="expandable-text__ellipsis">…</span>
-      <span class="expandable-text__more-label">{{ props.moreText }}</span>
-      <img class="expandable-text__icon" :src="resolvedIconSrc" alt="" width="12" height="12" />
+      <span class="expandable-text__action">
+        <span class="expandable-text__more-label">{{ props.moreText }}</span>
+        <img class="expandable-text__icon" :src="resolvedIconSrc" alt="" width="12" height="12" />
+      </span>
     </span>
   </div>
 
@@ -58,10 +60,13 @@ function createMoreNode(): HTMLSpanElement {
   ellipsis.textContent = '…';
   more.appendChild(ellipsis);
 
+  const action = document.createElement('span');
+  action.className = 'expandable-text__action';
+
   const moreLabel = document.createElement('span');
   moreLabel.className = 'expandable-text__more-label';
   moreLabel.textContent = props.moreText;
-  more.appendChild(moreLabel);
+  action.appendChild(moreLabel);
 
   const icon = document.createElement('img');
   icon.className = 'expandable-text__icon';
@@ -69,7 +74,9 @@ function createMoreNode(): HTMLSpanElement {
   icon.alt = '';
   icon.width = ICON_SIZE;
   icon.height = ICON_SIZE;
-  more.appendChild(icon);
+  action.appendChild(icon);
+
+  more.appendChild(action);
 
   return more;
 }
@@ -161,8 +168,7 @@ onBeforeUnmount(() => {
 }
 
 .expandable-text__more {
-  display: inline-flex;
-  align-items: flex-end;
+  display: inline;
   line-height: 18px;
   vertical-align: baseline;
   white-space: nowrap;
@@ -170,9 +176,19 @@ onBeforeUnmount(() => {
 
 .expandable-text__ellipsis {
   color: inherit;
+  display: inline-block;
   font-size: 14px;
   line-height: 18px;
   margin-right: 8px;
+  vertical-align: baseline;
+}
+
+.expandable-text__action {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  line-height: 18px;
+  vertical-align: baseline;
 }
 
 .expandable-text__more-label {
